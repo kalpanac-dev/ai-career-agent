@@ -1,45 +1,41 @@
-# AI Career Agent
+## Architecture
 
-An AI-powered career analysis application designed to help software engineers analyze job opportunities, identify required skills, and eventually evaluate candidate-job compatibility.
+The AI Career Agent uses a modular, provider-independent architecture designed for extensibility, maintainability, and testability.
+
+| Component | Responsibility |
+|---|---|
+| Configuration | Centralized environment variables and model settings |
+| Prompts | Reusable system instructions |
+| Models | Pydantic schemas and structured output validation |
+| Providers | Abstract LLM interface and provider-specific implementations |
+| Services | Application business logic |
+| Tests | Automated testing using simulated LLM responses |
 
 ## Current Features
 
 - Gemini LLM integration
-- Dynamic job description input
-- System instruction-based job analysis
-- Structured JSON output integration
+- Structured job description analysis
 - Pydantic schema validation
-- Environment-based model configuration
-- Basic API error handling
+- Provider-independent LLM abstraction
+- Constructor-based dependency injection
+- Centralized prompt management
+- Input validation and exception handling
+- Automated unit tests without external API calls
 
-## Technology Stack
+## Running Tests
 
-- Python
-- Google Gemini API
-- Pydantic
-- python-dotenv
-- Git
+```bash
+python -m pytest -v
+```
 
-## Planned Features
+## Future Enhancements
 
-- Resume ingestion and analysis
-- Embeddings and semantic search
+- OpenAI and additional LLM providers
+- Dynamic model selection
+- Resume analysis and skill-gap identification
 - Retrieval-Augmented Generation (RAG)
-- Candidate-job matching
-- AI agents and tool calling
-- Multi-LLM provider support
-- LLM evaluation
-- OpenTelemetry and OpenLLMetry observability
+- Vector database integration
+- AI agent workflows
+- LLM evaluation and observability
+- REST API and user interface
 - Docker and cloud deployment
-
-## Getting Started
-
-1. Create and activate a Python virtual environment.
-2. Install dependencies using `pip install -r requirements.txt`.
-3. Copy `.env.example` to `.env`.
-4. Configure your Gemini API key and model.
-5. Run `python src/main.py`.
-
-## Status
-
-Under active development. Live structured-output and edge-case testing is pending due to temporary Gemini API unavailability.
