@@ -1,5 +1,5 @@
 import json
-
+from models.llm_response import LLMResponse
 import pytest
 from pydantic import ValidationError
 
@@ -14,13 +14,19 @@ class MockLLMProvider(LLMProvider):
         self.call_count = 0
 
     def generate(
-        self,
-        system_prompt: str,
-        user_input: str,
-        response_schema: dict | None = None
-    ) -> str:
+    self,
+    system_prompt: str,
+    user_input: str,
+    response_schema: dict | None = None
+    ) -> LLMResponse:
+
         self.call_count += 1
-        return self.response
+
+        return LLMResponse(
+        content=self.response,
+        provider="mock",
+        model="test-model"
+        )
 
 
 def test_valid_job_analysis():

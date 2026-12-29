@@ -1,4 +1,6 @@
+
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -14,6 +16,18 @@ class Settings:
     )
 
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+
+    GEMINI_INPUT_PRICE_PER_MILLION = os.getenv(
+        "GEMINI_INPUT_PRICE_PER_MILLION"
+    )
+
+    GEMINI_OUTPUT_PRICE_PER_MILLION = os.getenv(
+        "GEMINI_OUTPUT_PRICE_PER_MILLION"
+    )
+
+    GEMINI_CACHED_INPUT_PRICE_PER_MILLION = os.getenv(
+        "GEMINI_CACHED_INPUT_PRICE_PER_MILLION"
+    )
 
 
 settings = Settings()

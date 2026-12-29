@@ -1,4 +1,7 @@
+
 from abc import ABC, abstractmethod
+
+from models.llm_response import LLMResponse
 
 
 class LLMProvider(ABC):
@@ -9,5 +12,6 @@ class LLMProvider(ABC):
         system_prompt: str,
         user_input: str,
         response_schema: dict | None = None
-    ) -> str:
+    ) -> LLMResponse:
+
         pass

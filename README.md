@@ -1,41 +1,65 @@
-## Architecture
+## LLM Usage Tracking and Cost Estimation
 
-The AI Career Agent uses a modular, provider-independent architecture designed for extensibility, maintainability, and testability.
+The AI Career Agent includes provider-independent LLM usage tracking and performance monitoring.
 
-| Component | Responsibility |
-|---|---|
-| Configuration | Centralized environment variables and model settings |
-| Prompts | Reusable system instructions |
-| Models | Pydantic schemas and structured output validation |
-| Providers | Abstract LLM interface and provider-specific implementations |
-| Services | Application business logic |
-| Tests | Automated testing using simulated LLM responses |
+### Usage Tracking
 
-## Current Features
+- Input and output token consumption
+- Thinking token consumption
+- Cached input tokens
+- Tool usage tokens
+- Total reported token consumption
+- Provider and model identification
 
-- Gemini LLM integration
-- Structured job description analysis
-- Pydantic schema validation
-- Provider-independent LLM abstraction
-- Constructor-based dependency injection
-- Centralized prompt management
-- Input validation and exception handling
-- Automated unit tests without external API calls
+### Performance Monitoring
 
-## Running Tests
+- High-resolution latency measurement using `time.perf_counter()`
+- Successful-operation latency includes retry attempts and backoff delays
+- Application-level logging of usage, latency and estimated cost
+
+### Cost Estimation
+
+- Configurable model-specific pricing
+- Decimal-based monetary calculations
+- Cached input token discounts
+- Thinking token cost calculation
+- Graceful handling of missing usage metadata and pricing
+
+Cost estimates are unavailable when required pricing or usage information is missing. Current estimates support simple text-token pricing and do not represent complete provider billing.
+
+### Provider-Independent Architecture
+
+All LLM providers implement a common `LLMProvider` interface and return a standardized `LLMResponse` object containing generated content and usage metadata.
+
+This architecture allows additional providers to be integrated with minimal changes to the business logic.
+
+### Pricing Configuration
+
+Configure the following environment variables using applicable model pricing:
+
+```env
+GEMINI_INPUT_PRICE_PER_MILLION=
+GEMINI_OUTPUT_PRICE_PER_MILLION=
+GEMINI_CACHED_INPUT_PRICE_PER_MILLION=
+```
+
+### Automated Testing
+
+The project includes 32 automated test cases covering:
+
+- Job analysis and input validation
+- Structured response validation
+- Retry mechanisms and exponential backoff
+- Provider error handling
+- Token usage extraction
+- Cost estimation and caching discounts
+- Missing metadata and pricing
+- Deterministic latency measurement
+
+Run the test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-## Future Enhancements
-
-- OpenAI and additional LLM providers
-- Dynamic model selection
-- Resume analysis and skill-gap identification
-- Retrieval-Augmented Generation (RAG)
-- Vector database integration
-- AI agent workflows
-- LLM evaluation and observability
-- REST API and user interface
-- Docker and cloud deployment
+Tests use mocked LLM responses and do not require live API requests.
